@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Корзина - Космический магазин</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total { font-size: 20px; font-weight: bold; margin-top: 20px; text-align: right; }
+        a { text-decoration: none; color: #4CAF50; margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+        <a href="/">← На главную</a>
+        <span style="float: right;">🛒 Корзина</span>
+    </div>
+    
+    <h1>Ваша корзина</h1>
+    
+    {% if cart_items %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price }} ₽</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.total }} ₽</td>
+        <td>
+            <a href="{% url 'remove_from_cart' item.id %}" 
+               style="color: red; text-decoration: none;"
+               onclick="return confirm('Удалить {{ item.name }} из корзины?')">
+                🗑️ Удалить
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+        </table>
+        
+        <div class="total">
+            Итого: {{ total }} ₽
+        </div>
+    {% else %}
+        <p>Ваша корзина пуста 🛸</p>
+    {% endif %}
+    
+    <div style="margin-top: 30px;">
+        <button style="background: #4CAF50; color: white; padding: 10px 20px; border: none;">
+            Оформить заказ
+        </button>
+    </div>
+</body>
+</html>
